@@ -11,7 +11,6 @@ misp_pkg_list:
  - php8.5-dom
  - php8.5-mysql
  - php8.5-mbstring
- - php8.5-opcache
  - php8.5-readline
  - php8.5-mbstring
  - php8.5-zip
