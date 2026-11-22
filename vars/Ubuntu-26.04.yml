@@ -69,7 +69,6 @@ misp_pkg_list:
  - libxrender1
  # for numpy
  - libopenblas-dev
- - libatlas-base-dev
  - libatlas3-base
  # attachment scan
  - clamav-daemon
