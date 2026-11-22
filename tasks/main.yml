@@ -341,14 +341,16 @@
 - name: Import composer
   ansible.builtin.import_tasks: composer.yml
 
-- name: PECL channel-update
-  ansible.builtin.command:
-    cmd: pecl channel-update pecl.php.net
-  register: pecl_update
-  changed_when: "'Update of Channel' in pecl_update.stdout"
-  when:
-    - (ansible_facts['distribution'] == 'Ubuntu' and ansible_facts['distribution_major_version'] | int >= 24) or
-      (ansible_facts['os_family'] == 'Debian' and ansible_facts['distribution_major_version'] | int >= 12)
+### https://github.com/geerlingguy/ansible-role-php-pecl/blob/master/tasks/main.yml
+### FIXME! pecl/redis requires PHP (version >= 7.0.0, version <= 7.1.0, excluded versions: 6.0.0)
+# - name: Install PECL libraries.
+#   ansible.builtin.shell: "yes \"\" | pecl install {{ item }}"
+#   register: pecl_result
+#   changed_when: "pecl_result.rc == 0"
+#   failed_when: "not (('already installed' in pecl_result.stdout) or ('install ok:' in pecl_result.stdout))"
+#   with_items:
+#     - redis
+#   when: ansible_os_family == "RedHat"
 
 - name: Install PECL libraries.
   ansible.builtin.command: "{{ item }}"
