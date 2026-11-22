@@ -44,6 +44,7 @@ jobs:
           allowed-endpoints: >
             api.github.com:443
             api.launchpad.net:443
+            archive.ubuntu.com:443
             azure.archive.ubuntu.com:80
             composer.github.io:443
             database.clamav.net:443
@@ -63,6 +64,8 @@ jobs:
             repo.packagist.org:443
             rubygems.org:443
             index.rubygems.org:443
+            security.ubuntu.com:443
+            us-east-2.ec2.archive.ubuntu.com:443
             www.google.com:1025
             *.status.modsecurity.org:443
       - name: Checkout code
