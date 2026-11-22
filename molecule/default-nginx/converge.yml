@@ -88,6 +88,7 @@
     hardenwebserver_https_template: nginx-misp.conf.j2
     site_server_name: localhost
     hardenwebserver_systemd_files_acl:
+      - { p: "/etc/ssl/private/{{ ansible_facts['fqdn'] }}.key", perm: r, o: root, m: '0640' }
       - { p: "/var/log/nginx/access_json.log", perm: rw }
       - { p: "/var/log/nginx/error.log", perm: rw }
       - { p: "/var/log/nginx/misp.access.log", perm: rw }
