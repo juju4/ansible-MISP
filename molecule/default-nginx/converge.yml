@@ -87,6 +87,12 @@
     harden_nginx_php_variants: ['fpm', 'cli']
     hardenwebserver_https_template: nginx-misp.conf.j2
     site_server_name: localhost
+    hardenwebserver_systemd_files_acl:
+      - { p: "/var/log/nginx/access_json.log", perm: rw }
+      - { p: "/var/log/nginx/error.log", perm: rw }
+      - { p: "/var/log/nginx/misp.access.log", perm: rw }
+      - { p: "/var/log/nginx/misp.error.log", perm: rw }
+      - { p: "/var/log/nginx/misp.access_json.log", perm: rw }
   roles:
     - { role: juju4.redhat_epel, when: ansible_facts.os_family == 'RedHat' }
     - juju4.harden_nginx
